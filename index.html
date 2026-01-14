@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Flex Message Ready</title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #eef2ff;
+        }
+        .msg {
+            display: none;
+            padding: 20px 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            font-size: 18px;
+            text-align: center;
+            color: #333;
+        }
+        #errorMsg { 
+            color: #d9534f;
+            word-break: break-word;
+            max-width: 80vw;
+        }
+    </style>
+</head>
+<body>
+    <div class="msg" id="loadingMsg">⏳ กำลังเริ่มต้น LIFF และเตรียมการแชร์...</div>
+    <div class="msg" id="successMsg">✅ แชร์ให้เพื่อน ๆ สำเร็จแล้ว</div>
+    <div class="msg" id="errorMsg">❌ เกิดข้อผิดพลาดในการแชร์</div> 
+
+    <script>
+        // กำหนด Flex Message โครงสร้างที่ถูกต้อง
+        const flexMessage = {
+            type: "flex",
+            altText: "📚 แนะนำหนังสือน่าอ่าน โดย นตท.ชั้นปีที่ 2",
+            contents: {
+                "type": "carousel",
+                "contents": [
+                    {
+                        "type": "bubble",
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "contents": [
+                                {
+                                    "type": "image",
+                                    "url": "https://img2.pic.in.th/pic/ed93c8f12a503422a55da11f1066605e.png",
+                                    "size": "full",
+                                    "animated": true,
+                                    "aspectMode": "cover",
+                                    "aspectRatio": "2.3:3"
+                                },
+                                {
+                                    "type": "button",
+                                    "action": {
+                                        "type": "uri",
+                                        "uri": "https://liff.line.me/2008877804-zJI4R9GE",
+                                        "label": "เปิดดูรายละเอียด"
+                                    },
+                                    "position": "absolute",
+                                    "offsetTop": "87%",
+                                    "offsetEnd": "30%",
+                                    "offsetStart": "30%"
+                                }
+                            ],
+                            "paddingAll": "none"
+                        }
+                    },
+                    {
+                        "type": "bubble",
+                        "hero": {
+                            "type": "image",
+                            "url": "https://img5.pic.in.th/file/secure-sv1/-33eeef24e0ae3fab9.png",
+                            "size": "full",
+                            "aspectMode": "cover",
+                            "aspectRatio": "2.9:3",
+                            "animated": true,
+                            "action": {
+                                "type": "uri",
+                                "label": "action",
+                                "uri": "https://youtube.com/shorts/2oqxHCOGqS4?si=HAJfcaqJAxpj0O77"
+                            }
+                        },
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "backgroundColor": "#9370DB",
+                            "contents": [
+                                {
+                                    "type": "text",
+                                    "text": "ชื่อหนังสือ:รามเกียรติ์ร้อยแก้วประกอบคำกลอน",
+                                    "weight": "bold",
+                                    "size": "sm",
+                                    "color": "#4A148C",
+                                    "wrap": true
+                                },
+                                {
+                                    "type": "text",
+                                    "text": "แนะนำโดย : นตท.กฤต ไชยเดชะ",
+                                    "size": "sm",
+                                    "color": "#6A1B9A",
+                                    "wrap": true
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "type": "bubble",
+                        "hero": {
+                            "type": "image",
+                            "url": "https://img5.pic.in.th/file/secure-sv1/-46fb8672dd490ab08.png",
+                            "size": "full",
+                            "aspectMode": "cover",
+                            "aspectRatio": "2.9:3",
+                            "animated": true,
+                            "action": {
+                                "type": "uri",
+                                "label": "action",
+                                "uri": "https://www.canva.com/design/DAGvRjCGYuc/EkH6c1GX_s57vEbicN6feQ/view?utm_content=DAGvRjCGYuc&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h68a04a2648"
+                            }
+                        },
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "backgroundColor": "#9370DB",
+                            "contents": [
+                                {
+                                    "type": "text",
+                                    "text": "ชื่อหนังสือ:เขาชื่อตู่",
+                                    "weight": "bold",
+                                    "size": "sm",
+                                    "color": "#4A148C",
+                                    "wrap": true
+                                },
+                                {
+                                    "type": "text",
+                                    "text": "แนะนำโดย : นตท.โอฬาร จันทร์ช่วย",
+                                    "size": "sm",
+                                    "color": "#6A1B9A",
+                                    "wrap": true
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "type": "bubble",
+                        "hero": {
+                            "type": "image",
+                            "url": "https://img5.pic.in.th/file/secure-sv1/-5a4a119ba6ac822ac.png",
+                            "size": "full",
+                            "aspectMode": "cover",
+                            "aspectRatio": "2.9:3",
+                            "animated": true,
+                            "action": {
+                                "type": "uri",
+                                "label": "action",
+                                "uri": "https://youtube.com/shorts/RCNkiRvTVng?si=cGZxg_AKbf2FMuiH"
+                            }
+                        },
+                        "body": {
+                            "type": "box",
+                            "layout": "vertical",
+                            "backgroundColor": "#9370DB",
+                            "contents": [
+                                {
+                                    "type": "text",
+                                    "text": "ชื่อหนังสือ:Crooked House",
+                                    "weight": "bold",
+                                    "size": "sm",
+                                    "color": "#4A148C",
+                                    "wrap": true
+                                },
+                                {
+                                    "type": "text",
+                                    "text": "แนะนำโดย : นตท.วริศ เจือวานิช",
+                                    "size": "sm",
+                                    "color": "#6A1B9A",
+                                    "wrap": true
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        };
+
+        function displayMessage(id) {
+            document.querySelectorAll('.msg').forEach(el => el.style.display = 'none');
+            const target = document.getElementById(id);
+            if(target) target.style.display = 'block';
+        }
+
+        async function main() {
+            displayMessage('loadingMsg');
+            
+            try {
+                // เริ่มต้น LIFF
+                await liff.init({ liffId: "2008877804-zJI4R9GE" });
+
+                if (!liff.isLoggedIn()) {
+                    liff.login();
+                    return;
+                }
+                
+                if (!liff.isApiAvailable("shareTargetPicker")) {
+                    throw new Error("เครื่องมือแชร์ไม่รองรับ (โปรดเปิดในแอป LINE)");
+                }
+
+                // สั่งแชร์
+                const result = await liff.shareTargetPicker([flexMessage]);
+                
+                if (result) {
+                    displayMessage('successMsg');
+                    setTimeout(() => liff.closeWindow(), 2000);
+                } else {
+                    liff.closeWindow();
+                }
+
+            } catch (err) {
+                console.error(err);
+                const errorMsgElement = document.getElementById('errorMsg');
+                errorMsgElement.innerHTML = `❌ เกิดข้อผิดพลาด: <br> ${err.message}`;
+                displayMessage('errorMsg');
+                setTimeout(() => liff.closeWindow(), 4000);
+            }
+        }
+
+        main();
+    </script>
+</body>
+</html>
